@@ -18,7 +18,8 @@ app.use('/disciplinas', disciplinaRoutes);
 app.use('/matriculas', matriculaRoutes);
 app.use('/professores', professorRoutes);
 app.use('/notas', notaRoutes);
-
+app.use('/turmas', turmaRoutes);
+app.use('/frequencias', frequenciaRoutes);
 
 // Rota raiz para conferência básica
 app.get('/', (req, res) => {
