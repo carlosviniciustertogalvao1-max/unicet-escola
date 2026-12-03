@@ -3,6 +3,8 @@ const db = require('../database/db');
 class NotaController {
   // Listar Todos
   static listarTodos(req, res) {
+    // #swagger.tags = ['Notas']
+  // #swagger.summary = 'Lista todas as notas cadastradas'
     db.all("SELECT * FROM notas", [], (err, rows) => {
       if (err) return res.status(500).json({ erro: err.message });
       return res.status(200).json(rows);
@@ -30,6 +32,10 @@ class NotaController {
     const sql = `INSERT INTO notas (matricula_id, nota, disciplina_id, valor, tipoAvaliacao, dataLancamento) VALUES (?, ?, ?, ?, ?, ?)`;
     db.run(sql, [matricula_id, nota, disciplina_id, valor, tipoAvaliacao, dataLancamento], function(err) {
       if (err) return res.status(500).json({ erro: err.message });
+      if (valor < 0 || valor > 10) {
+        return res.status(400).json({ erro: "A nota deve estar entre 0.0 e 10.0." });
+      }
+
 
       // this.lastID retorna o ID gerado pelo banco
       return res.status(201).json({
@@ -54,6 +60,10 @@ class NotaController {
       if (err) return res.status(500).json({ erro: err.message });
       if (this.changes === 0) return res.status(404).json({ erro: "Nota não encontrada." });
       return res.status(200).json({ id, matricula_id, nota, disciplina_id, valor, tipoAvaliacao, dataLancamento });
+      if (valor < 0 || valor > 10) {
+        return res.status(400).json({ erro: "A nota deve estar entre 0.0 e 10.0." });
+      }
+
     });
   }
 
