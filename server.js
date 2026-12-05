@@ -3,6 +3,14 @@ const estudanteRoutes = require('./src/routes/estudanteRoutes');
 const cursoRoutes = require('./src/routes/cursoRoutes');
 const disciplinaRoutes = require('./src/routes/disciplinaRoutes');
 const matriculaRoutes = require('./src/routes/matriculaRoutes');
+const professorRoutes = require('./src/routes/professorRoutes');
+const notaRoutes = require('./src/routes/notaRoutes');
+const turmaRoutes = require('./src/routes/turmaRoutes');
+const frequenciaRoutes = require('./src/routes/frequenciaRoutes');
+const ocorrenciaRoutes = require('./src/routes/ocorrenciaRoutes')
+const swaggerUi = require('swagger-ui-express');
+const swaggerDocument = require('./src/docs/swagger-output.json');
+
 
 
 const app = express();
@@ -20,6 +28,7 @@ app.use('/professores', professorRoutes);
 app.use('/notas', notaRoutes);
 app.use('/turmas', turmaRoutes);
 app.use('/frequencias', frequenciaRoutes);
+app.use('/ocorrencias', ocorrenciaRoutes);
 
 // Rota raiz para conferência básica
 app.get('/', (req, res) => {
@@ -27,6 +36,6 @@ app.get('/', (req, res) => {
 });
 
 // Abertura do servidor
-app.listen(PORT, () => {
+app.listen(PORT, () => { 
   console.log(`Servidor a correr em http://localhost:${PORT}`);
 });

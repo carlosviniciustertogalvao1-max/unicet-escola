@@ -43,7 +43,7 @@ db.serialize(() => {
 });
 
 
-b.serialize(() => {
+db.serialize(() => {
   db.run(`
     CREATE TABLE IF NOT EXISTS matriculas (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -58,7 +58,7 @@ b.serialize(() => {
   `);
 });
 
-  
+  db.serialize(() => {
 db.run(`
     CREATE TABLE IF NOT EXISTS professores (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -68,8 +68,10 @@ db.run(`
       telefone TEXT
     )
   `);
+});
 
 
+db.serialize(() => {
    db.run(`
     CREATE TABLE IF NOT EXISTS notas (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -82,7 +84,9 @@ db.run(`
       FOREIGN KEY (disciplina_id) REFERENCES disciplinas(id)
     )
   `);
+  });
 
+  db.serialize(() => {
    db.run(`
     CREATE TABLE IF NOT EXISTS turmas (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -95,7 +99,9 @@ db.run(`
       FOREIGN KEY (professor_id) REFERENCES professores(id)
     )
   `);
+   });
 
+db.serialize(() => {
   db.run(`
     CREATE TABLE IF NOT EXISTS frequencias (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -105,7 +111,24 @@ db.run(`
       presente INTEGER NOT NULL DEFAULT 1,
       FOREIGN KEY (matricula_id) REFERENCES matriculas(id),
       FOREIGN KEY (turma_id) REFERENCES turmas(id)
+  )
+`);
+ });
+
+ db.serialize(() => {
+      db.run(`
+      CREATE TABLE IF NOT EXISTS ocorrencias (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        professor_id INTEGER NOT NULL,  
+        estudante_id INTEGER NOT NULL,
+        dataOcorrencia TEXT NOT NULL,
+        tipo TEXT NOT NULL,
+        gravidade TEXT DEFAULT 'leve',  
+        descricao TEXT NOT NULL,
+        FOREIGN KEY (estudante_id) REFERENCES estudantes(id),
+        FOREIGN KEY (professor_id) REFERENCES professores(id)
     )
   `);
+   });
 
 module.exports = db;

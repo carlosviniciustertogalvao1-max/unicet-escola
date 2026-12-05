@@ -1,6 +1,6 @@
 const express = require('express');
 const router = express.Router();
-const TurmaController = require('../controllers/TurmaCon');
+const TurmaController = require('../controllers/TurmaController');
 
 // Definição das rotas e respetivos verbos HTTP
 router.get('/', TurmaController.listarTodos);

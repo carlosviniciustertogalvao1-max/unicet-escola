@@ -1,6 +1,6 @@
 const express = require('express');
 const router = express.Router();
-const Profe = require('../controllers/Profe');
+const ProfessorController = require('../controllers/ProfessorController');
 
 // Definição das rotas e respetivos verbos HTTP
 router.get('/', ProfessorController.listarTodos);

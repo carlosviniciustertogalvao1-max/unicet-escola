@@ -1,12 +1,12 @@
 const express = require('express');
 const router = express.Router();
-const FrequenciaRoutes = require('../controllers/FrequenciaRoutes');
+const FrequenciaController = require('../controllers/FrequenciaController');
 
 // Definição das rotas e respetivos verbos HTTP
-router.get('/', FrequenciaRoutes.listarTodos);
-router.get('/:id', FrequenciaRoutes.listarPorId);
-router.post('/', FrequenciaRoutes.salvar);
-router.put('/:id', FrequenciaRoutes.editar);
-router.delete('/:id', FrequenciaRoutes.deletar);
+router.get('/', FrequenciaController.listarTodos);
+router.get('/:id', FrequenciaController.listarPorId);
+router.post('/', FrequenciaController.salvar);
+router.put('/:id', FrequenciaController.editar);
+router.delete('/:id', FrequenciaController.deletar);
 
 module.exports = router;

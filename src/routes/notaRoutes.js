@@ -1,12 +1,12 @@
 const express = require('express');
 const router = express.Router();
-const NotaRoutes = require('../controllers/NotaRoutes');
+const NotaController = require('../controllers/NotaController');
 
 // Definição das rotas e respetivos verbos HTTP
-router.get('/', NotaRoutes.listarTodos);
-router.get('/:id', NotaRoutes.listarPorId);
-router.post('/', NotaRoutes.salvar);
-router.put('/:id', NotaRoutes.editar);
-router.delete('/:id', NotaRoutes.deletar);
+router.get('/', NotaController.listarTodos);
+router.get('/:id', NotaController.listarPorId);
+router.post('/', NotaController.salvar);
+router.put('/:id', NotaController.editar);
+router.delete('/:id', NotaController.deletar);
 
 module.exports = router;
